@@ -1677,87 +1677,25 @@ main > section.section:nth-of-type(odd),
   }
 }
 
-/* ===== ガス機器 ===== */
-.equip-list {
+/* ===== ガス機器（各機器の紹介画像） ===== */
+.equip-banners {
   display: grid;
   gap: 1.25rem;
+  max-width: 707px;
+  margin: 0 auto;
 }
 
-.equip-card {
-  background-color: #ffffff;
+.equip-banners img {
+  display: block;
+  width: 100%;
+  height: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.25rem 1.15rem 1.35rem;
-}
-
-.equip-tag {
-  display: inline-block;
-  padding: 0.05rem 0.6rem;
-  border-radius: 3px;
-  background-color: var(--tint);
-  color: var(--brand-dark);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-.equip-name {
-  margin: 0.4rem 0 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.equip-lead {
-  margin-bottom: 1rem;
-}
-
-.equip-points {
-  list-style: none;
-  display: grid;
-  gap: 0.6rem;
-}
-
-.equip-points li {
-  padding: 0.7rem 0.9rem;
-  border-left: 4px solid var(--brand);
-  background-color: var(--bg-alt);
-  border-radius: 0 4px 4px 0;
-}
-
-.equip-point-title {
-  display: block;
-  font-weight: 700;
-  color: var(--brand-dark);
-  line-height: 1.6;
-}
-
-.equip-point-desc {
-  display: block;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-}
-
-@media (min-width: 768px) {
-  .equip-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .equip-card {
-    padding: 1.5rem 1.5rem 1.6rem;
-  }
 }
 
 .schedule-note {
   max-width: 700px;
   margin: 0.9rem auto 0;
-}
-
-.equip-note {
-  margin-top: 1.5rem;
-}
-
-.equip-list + .equip-note {
-  text-align: left;
 }
 
 .closing-note {
