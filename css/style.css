@@ -4,8 +4,8 @@
    本文の背景はクリーム色で統一し、ページ見出しとお問い合わせの帯だけ白。
    差し色は藍色（店の暖簾の色）。
    黄色系は地の色だけに使い、帯や表の見出しには使いません。
-   色数を増やさない：藍色は2色（--brand / --brand-dark）、強調は
-   柿色（トップの「もしもの時」だけ）と赤（「重要」「ご注意ください」だけ）。
+   色数を増やさない：藍色は2色（--brand / --brand-dark）、強調は赤の仲間だけ
+   （「重要」「ご注意ください」、トップの「もしもの時」は同じ配色）。
    ============================================ */
 
 :root {
@@ -18,9 +18,8 @@
   --bg: #fefcf2;             /* 地の背景（町のお店らしい暖かい黄色。従来と同じ色） */
   --line: #ddd4bc;           /* 罫線（カードや表の区切りが見える濃さの暖色） */
   --red: #b71c1c;            /* 重要・緊急（薄い赤地の上でも読める濃さ） */
-  --red-tint: #fdeeee;
-  --kaki: #b9532a;           /* 柿色（トップの「もしもの時」のマス。依頼書の見本のオレンジに近く、赤より怖くない） */
-  --kaki-dark: #9e4522;      /* 濃い柿色（ホバー） */
+  --red-tint: #fdeeee;       /* 注意の枠の地（薄い赤） */
+  --red-line: #f3c6c6;       /* 注意の枠の線 */
   --footer-bg: #1f3352;      /* フッターの藍色（濃い藍色と同じ色。藍色は2色だけにする） */
 
   --font-base: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
@@ -810,7 +809,7 @@ main > section.section + section.section {
   }
 }
 
-/* トップのメニュー（依頼書どおり 2×2 のマス目。「もしもの時」は柿色の塗りつぶしで目立たせる） */
+/* トップのメニュー（依頼書どおり 2×2 のマス目。「もしもの時」は「ご注意ください」の枠と同じ配色で目立たせる） */
 .quick-tiles-section {
   padding: 1.75rem 0 2.75rem;
 }
@@ -891,25 +890,24 @@ main > section.section + section.section {
 }
 
 .quick-tile--alert {
-  background-color: var(--kaki);
-  border-color: var(--kaki);
-  color: #ffffff;
+  background-color: var(--red-tint);
+  border-color: var(--red-line);
+  color: var(--red);
 }
 
 .quick-tile--alert .quick-tile-icon {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: var(--red);
   color: #ffffff;
 }
 
 .quick-tile--alert .quick-tile-sub {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .quick-tile--alert:hover {
-  background-color: var(--kaki-dark);
-  border-color: var(--kaki-dark);
-  box-shadow: 0 4px 14px rgba(185, 83, 42, 0.22);
-  color: #ffffff;
+  border-color: var(--red);
+  box-shadow: 0 4px 14px rgba(183, 28, 28, 0.14);
+  color: var(--red);
 }
 
 @media (min-width: 768px) {
@@ -1739,7 +1737,7 @@ main > section.section + section.section {
 
 .callout--caution {
   background-color: var(--red-tint);
-  border-color: #f3c6c6;
+  border-color: var(--red-line);
 }
 
 .callout--caution .callout-title {
