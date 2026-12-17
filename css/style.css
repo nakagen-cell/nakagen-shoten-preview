@@ -1,22 +1,23 @@
 /* ============================================
    株式会社中源商店  共通スタイル（2026/12 リデザイン）
    色は :root の値で管理しています。
-   ロゴの青（#0000ff）をやや落ち着かせた青を基調色にしています。
+   地はクリーム色、面は白、差し色は藍色（店の暖簾の色）。
+   黄色系は地の色だけに使い、帯や表の見出しには使いません。
    ============================================ */
 
 :root {
-  --brand: #1e3aa8;          /* 差し色の青（ロゴの青を落ち着かせた色。文字・ボタン・線に使う） */
-  --brand-dark: #152b80;     /* 濃い青（ホバー・小見出し） */
-  --tint: #f5ecd2;           /* うすい生成り色（表の見出し・案内枠・アイコンの丸） */
-  --band: #f2e6c3;           /* 見出し帯・お問い合わせ帯の黄色 */
+  --brand: #2c4870;          /* 差し色の藍色（暖簾の色。文字・ボタン・線に使う） */
+  --brand-dark: #1f3352;     /* 濃い藍色（ホバー・小見出し） */
+  --tint: #f3f0e6;           /* うすいグレー（表の見出し・案内枠・アイコンの丸） */
+  --band: #ffffff;           /* 見出し帯・お問い合わせ帯（白） */
   --ink: #1f2330;            /* 本文の文字 */
   --ink-sub: #4b5160;        /* 補足の文字（グレーでも読める濃さ） */
   --bg: #fefcf2;             /* 地の背景（町のお店らしい暖かい黄色。従来と同じ色） */
-  --bg-alt: #f8f2de;         /* 交互の帯の背景（地より少し濃い黄色） */
-  --line: #e8dec5;           /* 罫線（背景になじむ暖色） */
+  --bg-alt: #ffffff;         /* 交互の帯の背景（白） */
+  --line: #e9e2cf;           /* 罫線（背景になじむ暖色） */
   --red: #d32f2f;            /* 重要・緊急 */
   --red-tint: #fdeeee;
-  --footer-bg: #1c2753;      /* フッターの紺（差し色の青と同じ系統） */
+  --footer-bg: #24395a;      /* フッターの藍色 */
 
   --font-base: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
   --max-width: 1100px;
@@ -602,7 +603,7 @@ main > section.section:nth-of-type(odd),
 .footer-nav a::before {
   content: "›";
   margin-right: 0.45rem;
-  color: #e3cf94;
+  color: #a9bbd6;
 }
 
 .footer-nav a:hover {
@@ -830,7 +831,7 @@ main > section.section:nth-of-type(odd),
 
 .quick-tile:hover {
   border-color: var(--brand);
-  box-shadow: 0 4px 14px rgba(15, 33, 144, 0.1);
+  box-shadow: 0 4px 14px rgba(31, 51, 82, 0.1);
   color: var(--ink);
 }
 
@@ -1411,7 +1412,7 @@ main > section.section:nth-of-type(odd),
 
 .doc-card:hover {
   border-color: var(--brand);
-  box-shadow: 0 4px 14px rgba(15, 33, 144, 0.12);
+  box-shadow: 0 4px 14px rgba(31, 51, 82, 0.12);
   color: var(--ink);
 }
 
@@ -1623,7 +1624,7 @@ main > section.section:nth-of-type(odd),
 
 .callout--info {
   background-color: var(--tint);
-  border-color: #e4d3a3;
+  border-color: var(--line);
 }
 
 .callout--info .callout-title {
