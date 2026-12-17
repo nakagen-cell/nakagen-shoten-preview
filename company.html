@@ -11,33 +11,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
+    <div class="container header-inner">
       <a href="index.html" class="site-logo">
-        <img src="images/logo.jpg" alt="株式会社中源商店">
+        <img src="images/logo.jpg" alt="株式会社中源商店" width="1460" height="424">
       </a>
-      <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="メニュー">
         <ul>
           <li><a href="index.html">ホーム</a></li>
           <li><a href="business.html">事業案内</a></li>
-          <li><a href="company.html" class="active">会社概要</a></li>
+          <li><a href="company.html" class="active" aria-current="page">会社概要</a></li>
           <li><a href="contact.html">お問合せ</a></li>
         </ul>
       </nav>
+      <a href="tel:0762424945" class="header-tel">
+        <span class="header-tel-number">076-242-4945</span>
+        <span class="header-tel-hours">営業時間 9:00〜18:00（日曜・祝日休み）</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-text">メニュー</span>
+      </button>
     </div>
   </header>
 
   <main>
     <section class="page-header">
       <div class="container">
+        <nav class="breadcrumb" aria-label="現在地"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>会社概要</span></nav>
         <h1 class="page-title">会社概要</h1>
-        <p class="page-subtitle">Company Profile</p>
       </div>
     </section>
 
@@ -207,22 +212,36 @@
   </section>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-company">株式会社中源商店</div>
-      <div class="footer-info">
-        <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
-        <p>電話 076-242-4945</p>
-        <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <div class="footer-company">株式会社中源商店</div>
+        <div class="footer-info">
+          <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
+          <p>電話 076-242-4945</p>
+          <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+        </div>
       </div>
+      <nav class="footer-nav" aria-label="サイト内のページ">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="business.html">事業案内</a></li>
+          <li><a href="gas-equipment.html">ガス機器</a></li>
+          <li><a href="moving.html">ガスのお申込み</a></li>
+          <li><a href="emergency.html">もしもの時</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="contact.html">お問合せ</a></li>
+        </ul>
+      </nav>
       <div class="footer-copyright">&copy; 株式会社中源商店</div>
     </div>
   </footer>
 
-  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ">
-    <span class="sticky-phone-label">お電話で</span>
+  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ 076-242-4945">
+    <span class="sticky-phone-label">お電話はこちら</span>
     <span class="sticky-phone-number">076-242-4945</span>
   </a>
 
-  <script src="js/main.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>

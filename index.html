@@ -11,41 +11,42 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=16">
-  <style>
-    /* タイル部分を薄い帯にして区切りを出す（PC・スマホ共通） */
-    .quick-tiles-section { background-color: var(--color-bg-soft); }
-    /* PCではタイルを横一列(4列)に広げて余白を活用（スマホは2×2のまま） */
-    @media (min-width: 769px) {
-      .quick-tiles { grid-template-columns: repeat(4, 1fr); max-width: 1040px; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
+    <div class="container header-inner">
       <a href="index.html" class="site-logo">
-        <img src="images/logo.jpg" alt="株式会社中源商店">
+        <img src="images/logo.jpg" alt="株式会社中源商店" width="1460" height="424">
       </a>
-      <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="メニュー">
         <ul>
-          <li><a href="index.html" class="active">ホーム</a></li>
+          <li><a href="index.html" class="active" aria-current="page">ホーム</a></li>
           <li><a href="business.html">事業案内</a></li>
           <li><a href="company.html">会社概要</a></li>
           <li><a href="contact.html">お問合せ</a></li>
         </ul>
       </nav>
+      <a href="tel:0762424945" class="header-tel">
+        <span class="header-tel-number">076-242-4945</span>
+        <span class="header-tel-hours">営業時間 9:00〜18:00（日曜・祝日休み）</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-text">メニュー</span>
+      </button>
     </div>
   </header>
 
   <main>
     <section class="home-hero">
-      <div class="container">
-        <div class="home-hero-media media media--3x2">
-          <img src="images/storefront.jpg" alt="株式会社中源商店 店舗外観">
+      <div class="container home-hero-inner">
+        <div class="home-hero-photo">
+          <img src="images/storefront.jpg" alt="株式会社中源商店 店舗外観" width="1483" height="1103">
+        </div>
+        <div class="home-hero-text">
+          <p class="home-hero-catch">ガスから米まで、<br><span>金沢の暮らし</span>を支えます。</p>
+          <p class="home-hero-desc">金沢市三馬で、プロパンガス・灯油・住宅設備・お米をお届けしています。</p>
         </div>
       </div>
     </section>
@@ -57,25 +58,25 @@
             <span class="quick-tile-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 6-3 7-3 7h18s-3-1-3-7"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             </span>
-            <span class="quick-tile-label">お知らせ</span>
+            <span class="quick-tile-text"><span class="quick-tile-label">お知らせ</span><span class="quick-tile-sub">営業日・キャンペーン情報</span></span>
           </a>
           <a href="gas-equipment.html" class="quick-tile">
             <span class="quick-tile-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
             </span>
-            <span class="quick-tile-label">ガス機器</span>
+            <span class="quick-tile-text"><span class="quick-tile-label">ガス機器</span><span class="quick-tile-sub">給湯器・コンロ・乾燥機など</span></span>
           </a>
           <a href="moving.html" class="quick-tile">
             <span class="quick-tile-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </span>
-            <span class="quick-tile-label">ガスのお申込み</span>
+            <span class="quick-tile-text"><span class="quick-tile-label">ガスのお申込み</span><span class="quick-tile-sub">お引っ越しの開栓・閉栓</span></span>
           </a>
           <a href="emergency.html" class="quick-tile quick-tile--alert">
             <span class="quick-tile-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </span>
-            <span class="quick-tile-label">もしもの時</span>
+            <span class="quick-tile-text"><span class="quick-tile-label">もしもの時</span><span class="quick-tile-sub">ガスが止まった・給湯器の凍結</span></span>
           </a>
         </div>
       </div>
@@ -83,22 +84,36 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-company">株式会社中源商店</div>
-      <div class="footer-info">
-        <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
-        <p>電話 076-242-4945</p>
-        <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <div class="footer-company">株式会社中源商店</div>
+        <div class="footer-info">
+          <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
+          <p>電話 076-242-4945</p>
+          <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+        </div>
       </div>
+      <nav class="footer-nav" aria-label="サイト内のページ">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="business.html">事業案内</a></li>
+          <li><a href="gas-equipment.html">ガス機器</a></li>
+          <li><a href="moving.html">ガスのお申込み</a></li>
+          <li><a href="emergency.html">もしもの時</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="contact.html">お問合せ</a></li>
+        </ul>
+      </nav>
       <div class="footer-copyright">&copy; 株式会社中源商店</div>
     </div>
   </footer>
 
-  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ">
-    <span class="sticky-phone-label">お電話で</span>
+  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ 076-242-4945">
+    <span class="sticky-phone-label">お電話はこちら</span>
     <span class="sticky-phone-number">076-242-4945</span>
   </a>
 
-  <script src="js/main.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>

@@ -4,48 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>お知らせ | 株式会社中源商店</title>
-  <meta name="description" content="株式会社中源商店からのお知らせとキャンペーン情報。">
+  <meta name="description" content="株式会社中源商店からのお知らせ。年末年始の営業日、キャンペーン情報、LPガスの質量販売についてのご案内です。">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/images/favicon-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=16">
-  <style>
-    /* チラシ4ページはPCで2×2に並べる（3+1で余るのを防ぐ） */
-    @media (min-width: 769px) {
-      .campaign-grid {
-        grid-template-columns: repeat(2, 1fr);
-        max-width: 820px;
-      }
-    }
-    /* 年末年始のご案内 */
-    .year-end-table { max-width: 700px; margin: 0 auto; }
-    .year-end-table td { font-weight: 700; }
-    @media (min-width: 641px) {
-      .year-end-table th { width: 34%; }
-    }
-    .year-end-note { max-width: 700px; margin: 0.9rem auto 0; color: var(--color-text-light); font-size: 0.92rem; }
-    .year-end-hint { max-width: 700px; margin: 2rem auto 1.5rem; }
-    .year-end-flyer { max-width: 440px; margin: 0 auto; }
-    /* ページ内リンク（#year-end / #campaign）で移動したとき、固定ヘッダーの下に見出しが隠れないようにする */
-    html { scroll-padding-top: 84px; }
-    @media (max-width: 768px) {
-      html { scroll-padding-top: 72px; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
+    <div class="container header-inner">
       <a href="index.html" class="site-logo">
-        <img src="images/logo.jpg" alt="株式会社中源商店">
+        <img src="images/logo.jpg" alt="株式会社中源商店" width="1460" height="424">
       </a>
-      <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="メニュー">
         <ul>
           <li><a href="index.html">ホーム</a></li>
           <li><a href="business.html">事業案内</a></li>
@@ -53,43 +27,45 @@
           <li><a href="contact.html">お問合せ</a></li>
         </ul>
       </nav>
+      <a href="tel:0762424945" class="header-tel">
+        <span class="header-tel-number">076-242-4945</span>
+        <span class="header-tel-hours">営業時間 9:00〜18:00（日曜・祝日休み）</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-text">メニュー</span>
+      </button>
     </div>
   </header>
 
   <main>
     <section class="page-header">
       <div class="container">
+        <nav class="breadcrumb" aria-label="現在地"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>お知らせ</span></nav>
         <h1 class="page-title">お知らせ</h1>
-        <p class="page-subtitle">News</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <p class="section-lead">中源商店からの最新のお知らせとキャンペーン情報をご案内します。</p>
-
         <ul class="news-list">
-          <li class="news-item">
-            <div class="news-item-meta">
-              <time class="news-item-date" datetime="2026-12-17">2026年12月17日</time>
-            </div>
-            <a class="news-item-title" href="#year-end">年末年始の営業のご案内</a>
-            <p class="news-item-excerpt">年内のご注文受付は12月26日(土)まで、最終配達は12月28日(月)まで、新年は1月5日(火)より営業いたします。灯油・お米のご注文はお早めにお願いいたします。</p>
+          <li>
+            <a class="news-row" href="#year-end">
+              <span class="news-row-meta"><time datetime="2026-12-17">2026年12月17日</time></span>
+              <span class="news-row-title">年末年始の営業のご案内</span>
+            </a>
           </li>
-          <li class="news-item">
-            <div class="news-item-meta">
-              <span class="notice-badge">重要</span>
-              <time class="news-item-date" datetime="2026-09-05">2026年9月5日</time>
-            </div>
-            <a class="news-item-title" href="notice-mass-sales.html">LPガスの「質量販売」について</a>
-            <p class="news-item-excerpt">キャンプやイベント等でのご利用に関するご案内です。容器単体での販売・お持ち帰り、容器の貸出、ガスの充填のみの対応は承っておりません。</p>
+          <li>
+            <a class="news-row" href="#campaign">
+              <span class="news-row-meta"><time datetime="2026-10-05">2026年10月5日</time></span>
+              <span class="news-row-title">秋の大感謝祭（〜2026年12月31日）</span>
+            </a>
           </li>
-          <li class="news-item">
-            <div class="news-item-meta">
-              <time class="news-item-date" datetime="2026-12-31">〜2026年12月31日</time>
-            </div>
-            <a class="news-item-title" href="#campaign">秋の大感謝祭</a>
-            <p class="news-item-excerpt">ビルトインコンロ・ガステーブル・レンジフード・給湯器・衣類乾燥機をおトクにご提供しています。チラシ全4ページを下記に掲載しています。</p>
+          <li>
+            <a class="news-row" href="#mass-sales">
+              <span class="news-row-meta"><time datetime="2026-09-05">2026年9月5日</time><span class="notice-badge">重要</span></span>
+              <span class="news-row-title">LPガスの「質量販売」について</span>
+            </a>
           </li>
         </ul>
       </div>
@@ -97,10 +73,11 @@
 
     <section class="section" id="year-end">
       <div class="container">
+        <div class="news-article-meta"><time datetime="2026-12-17">2026年12月17日</time></div>
         <h2 class="section-title">年末年始の営業のご案内</h2>
-        <p class="campaign-period">誠に勝手ながら、年末年始の営業は下記のとおりとさせていただきます。<br>灯油・お米のご注文はお早めにお願いいたします。</p>
+        <p>誠に勝手ながら、年末年始の営業は下記のとおりとさせていただきます。灯油・お米のご注文はお早めにお願いいたします。</p>
 
-        <table class="info-table year-end-table">
+        <table class="info-table info-table--schedule">
           <tr>
             <th scope="row">年内のご注文受付</th>
             <td>2026年12月26日(土)まで</td>
@@ -118,12 +95,12 @@
             <td>2027年1月5日(火)より</td>
           </tr>
         </table>
-        <p class="year-end-note">※日曜日・祝日は定休日です（1月10日(日)・11日(月・祝)もお休みです）。</p>
+        <p class="note schedule-note">※日曜日・祝日は定休日です（1月10日(日)・11日(月・祝)もお休みです）。</p>
 
-        <p class="campaign-period year-end-hint">画像をクリックすると拡大してご覧いただけます。</p>
-        <div class="year-end-flyer">
-          <a href="images/news/year-end-2026.jpg" class="campaign-item" target="_blank" rel="noopener">
+        <div class="doc-grid">
+          <a class="doc-card" href="images/news/year-end-2026.jpg" target="_blank" rel="noopener">
             <img src="images/news/year-end-2026.jpg" alt="年末年始のご案内（灯油・お米のご注文はお早めに）。年内ご注文受付は12月26日(土)まで、年内最終配達は12月28日(月)まで、新年営業開始は1月5日(火)より。日曜日・祝日定休日。" loading="lazy" width="1240" height="1753">
+            <span class="doc-card-caption"><span class="doc-type">画像</span><span class="doc-card-title">年末年始のご案内</span><span class="doc-card-action">拡大して見る ›</span></span>
           </a>
         </div>
       </div>
@@ -131,22 +108,42 @@
 
     <section class="section" id="campaign">
       <div class="container">
-        <h2 class="section-title">秋の大感謝祭</h2>
-        <p class="campaign-period">『秋の大感謝祭』(〜2026年12月31日)を実施中です。ビルトインコンロ・ガステーブルコンロ・レンジフード・給湯器・ガス衣類乾燥機「乾太くん」をおトクにご提供しています。下記チラシ(全4ページ)をご確認のうえ、お電話にてお問い合わせください。<br>画像をクリックすると拡大してご覧いただけます。</p>
+        <div class="news-article-meta"><time datetime="2026-10-05">2026年10月5日</time></div>
+        <h2 class="section-title">秋の大感謝祭（〜2026年12月31日）</h2>
+        <p>ビルトインコンロ・ガステーブルコンロ・レンジフード・給湯器・ガス衣類乾燥機「乾太くん」をおトクにご提供しています。下記のチラシ（全4ページ）をご確認のうえ、お電話にてお問い合わせください。</p>
 
-        <div class="campaign-grid">
-          <a href="images/campaign/2/flyer-1.jpg" class="campaign-item" target="_blank" rel="noopener">
+        <div class="doc-grid doc-grid--multi">
+          <a class="doc-card" href="images/campaign/2/flyer-1.jpg" target="_blank" rel="noopener">
             <img src="images/campaign/2/flyer-1.jpg" alt="秋の大感謝祭 チラシ 1ページ目（ビルトインコンロ・レンジフード・衣類乾燥機 乾太くん）" loading="lazy" width="1240" height="1753">
+            <span class="doc-card-caption"><span class="doc-type">画像</span><span class="doc-card-title">チラシ 1／4</span><span class="doc-card-action">拡大して見る ›</span></span>
           </a>
-          <a href="images/campaign/2/flyer-2.jpg" class="campaign-item" target="_blank" rel="noopener">
+          <a class="doc-card" href="images/campaign/2/flyer-2.jpg" target="_blank" rel="noopener">
             <img src="images/campaign/2/flyer-2.jpg" alt="秋の大感謝祭 チラシ 2ページ目（ビルトインコンロ）" loading="lazy" width="1240" height="1753">
+            <span class="doc-card-caption"><span class="doc-type">画像</span><span class="doc-card-title">チラシ 2／4</span><span class="doc-card-action">拡大して見る ›</span></span>
           </a>
-          <a href="images/campaign/2/flyer-3.jpg" class="campaign-item" target="_blank" rel="noopener">
+          <a class="doc-card" href="images/campaign/2/flyer-3.jpg" target="_blank" rel="noopener">
             <img src="images/campaign/2/flyer-3.jpg" alt="秋の大感謝祭 チラシ 3ページ目（ガステーブルコンロ・レンジフード）" loading="lazy" width="1240" height="1753">
+            <span class="doc-card-caption"><span class="doc-type">画像</span><span class="doc-card-title">チラシ 3／4</span><span class="doc-card-action">拡大して見る ›</span></span>
           </a>
-          <a href="images/campaign/2/flyer-4.jpg" class="campaign-item" target="_blank" rel="noopener">
+          <a class="doc-card" href="images/campaign/2/flyer-4.jpg" target="_blank" rel="noopener">
             <img src="images/campaign/2/flyer-4.jpg" alt="秋の大感謝祭 チラシ 4ページ目（おすすめ給湯器）" loading="lazy" width="1240" height="1753">
+            <span class="doc-card-caption"><span class="doc-type">画像</span><span class="doc-card-title">チラシ 4／4</span><span class="doc-card-action">拡大して見る ›</span></span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mass-sales">
+      <div class="container">
+        <div class="news-article-meta"><time datetime="2026-09-05">2026年9月5日</time><span class="notice-badge">重要</span></div>
+        <h2 class="section-title">LPガスの「質量販売」について</h2>
+
+        <div class="notice-box">
+          <p class="notice-target">キャンプやイベント等でのご利用をお考えのお客様へ</p>
+          <p>平素は格別のご愛顧を賜り、厚く御礼申し上げます。</p>
+          <p>弊社では、法令および安全確保の観点から、LPガス容器（ボンベ）の「質量販売」（容器単体での販売、一般のお客様への直接お渡し・お持ち帰り）を<span class="notice-point">行っておりません</span>。</p>
+          <p>LPガスは、法令に基づき専門の資格を持った事業者が、設置場所の安全点検や定期的な供給設備点検を行うことが義務付けられております。そのため、容器の貸出やガスの充填のみの対応はいたしかねますので、何卒ご理解とご協力を賜りますようお願い申し上げます。</p>
+          <p class="notice-supplement">なお、ご自宅への配管を通じた一般的なLPガス供給（バルク供給・個別容器供給）に関するご相談や新規ご契約につきましては、通常通り承っております。お気軽にお問い合わせください。</p>
         </div>
       </div>
     </section>
@@ -155,29 +152,43 @@
   <section class="cta-banner">
     <div class="container">
       <h2 class="cta-banner-title">お問い合わせはお電話で</h2>
-      <p class="cta-banner-text">キャンペーン内容の詳細やお申し込みは、お電話にて承っております。</p>
+      <p class="cta-banner-text">お知らせ・キャンペーンについてのご質問やお申し込みは、お電話にて承っております。</p>
       <a href="tel:0762424945" class="btn btn--phone">076-242-4945</a>
       <p class="cta-banner-meta">営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
     </div>
   </section>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-company">株式会社中源商店</div>
-      <div class="footer-info">
-        <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
-        <p>電話 076-242-4945</p>
-        <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <div class="footer-company">株式会社中源商店</div>
+        <div class="footer-info">
+          <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
+          <p>電話 076-242-4945</p>
+          <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+        </div>
       </div>
+      <nav class="footer-nav" aria-label="サイト内のページ">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="business.html">事業案内</a></li>
+          <li><a href="gas-equipment.html">ガス機器</a></li>
+          <li><a href="moving.html">ガスのお申込み</a></li>
+          <li><a href="emergency.html">もしもの時</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="contact.html">お問合せ</a></li>
+        </ul>
+      </nav>
       <div class="footer-copyright">&copy; 株式会社中源商店</div>
     </div>
   </footer>
 
-  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ">
-    <span class="sticky-phone-label">お電話で</span>
+  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ 076-242-4945">
+    <span class="sticky-phone-label">お電話はこちら</span>
     <span class="sticky-phone-number">076-242-4945</span>
   </a>
 
-  <script src="js/main.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>

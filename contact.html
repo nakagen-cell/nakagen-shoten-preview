@@ -11,43 +11,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=16">
-  <style>
-    /* PCでは連絡先と地図を左右2列に並べて余白を活用（スマホは縦積みのまま） */
-    @media (min-width: 769px) {
-      .contact-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch; }
-      /* 地図はカードと同じ高さまで縦に伸ばす。比率固定を外すので横にはみ出さない */
-      .contact-cols .page-media { max-width: none; margin: 0; aspect-ratio: auto; }
-      /* カード内の要素を縦中央に配置 */
-      .contact-cols .contact-card { display: flex; flex-direction: column; justify-content: center; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
+    <div class="container header-inner">
       <a href="index.html" class="site-logo">
-        <img src="images/logo.jpg" alt="株式会社中源商店">
+        <img src="images/logo.jpg" alt="株式会社中源商店" width="1460" height="424">
       </a>
-      <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="メニュー">
         <ul>
           <li><a href="index.html">ホーム</a></li>
           <li><a href="business.html">事業案内</a></li>
           <li><a href="company.html">会社概要</a></li>
-          <li><a href="contact.html" class="active">お問合せ</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">お問合せ</a></li>
         </ul>
       </nav>
+      <a href="tel:0762424945" class="header-tel">
+        <span class="header-tel-number">076-242-4945</span>
+        <span class="header-tel-hours">営業時間 9:00〜18:00（日曜・祝日休み）</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-text">メニュー</span>
+      </button>
     </div>
   </header>
 
   <main>
     <section class="page-header">
       <div class="container">
+        <nav class="breadcrumb" aria-label="現在地"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>お問い合わせ</span></nav>
         <h1 class="page-title">お問い合わせ</h1>
-        <p class="page-subtitle">Contact</p>
       </div>
     </section>
 
@@ -85,13 +80,13 @@
 
         <div class="faq-list">
           <div class="faq-item">
-            <p class="faq-q"><span class="faq-mark">Q.</span><span>キャンプやイベントで使いたいのですが、LPガス容器（ボンベ）を購入できますか。ガスの充填だけお願いすることはできますか。</span></p>
-            <p class="faq-a"><span class="faq-mark">A.</span><span>申し訳ございませんが、承っておりません。理由と詳細は<a href="notice-mass-sales.html">LPガスの「質量販売」について</a>をご覧ください。</span></p>
+            <p class="faq-q"><span class="faq-mark" aria-label="質問">Q</span><span>キャンプやイベントで使いたいのですが、LPガス容器（ボンベ）を購入できますか。ガスの充填だけお願いすることはできますか。</span></p>
+            <p class="faq-a"><span class="faq-mark" aria-label="回答">A</span><span>申し訳ございませんが、承っておりません。理由と詳細は<a href="news.html#mass-sales">LPガスの「質量販売」について</a>をご覧ください。</span></p>
           </div>
 
           <div class="faq-item">
-            <p class="faq-q"><span class="faq-mark">Q.</span><span>自宅でLPガスを使いたいのですが、新規契約はできますか。</span></p>
-            <p class="faq-a"><span class="faq-mark">A.</span><span>はい、承っております。ご自宅への配管を通じた一般的なLPガス供給（バルク供給・個別容器供給）に関するご相談や新規ご契約は、通常どおりお受けしております。お気軽にお電話にてお問い合わせください。</span></p>
+            <p class="faq-q"><span class="faq-mark" aria-label="質問">Q</span><span>自宅でLPガスを使いたいのですが、新規契約はできますか。</span></p>
+            <p class="faq-a"><span class="faq-mark" aria-label="回答">A</span><span>はい、承っております。ご自宅への配管を通じた一般的なLPガス供給（バルク供給・個別容器供給）に関するご相談や新規ご契約は、通常どおりお受けしております。お気軽にお電話にてお問い合わせください。</span></p>
           </div>
         </div>
       </div>
@@ -99,22 +94,36 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-company">株式会社中源商店</div>
-      <div class="footer-info">
-        <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
-        <p>電話 076-242-4945</p>
-        <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <div class="footer-company">株式会社中源商店</div>
+        <div class="footer-info">
+          <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
+          <p>電話 076-242-4945</p>
+          <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+        </div>
       </div>
+      <nav class="footer-nav" aria-label="サイト内のページ">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="business.html">事業案内</a></li>
+          <li><a href="gas-equipment.html">ガス機器</a></li>
+          <li><a href="moving.html">ガスのお申込み</a></li>
+          <li><a href="emergency.html">もしもの時</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="contact.html">お問合せ</a></li>
+        </ul>
+      </nav>
       <div class="footer-copyright">&copy; 株式会社中源商店</div>
     </div>
   </footer>
 
-  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ">
-    <span class="sticky-phone-label">お電話で</span>
+  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ 076-242-4945">
+    <span class="sticky-phone-label">お電話はこちら</span>
     <span class="sticky-phone-number">076-242-4945</span>
   </a>
 
-  <script src="js/main.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>

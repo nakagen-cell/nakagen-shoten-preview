@@ -11,22 +11,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=16">
-  <style>
-    /* 1枚もののチラシ画像（お知らせページのチラシと同じ枠・幅） */
-    .flyer-single { max-width: 440px; margin: 0 auto; }
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
+    <div class="container header-inner">
       <a href="index.html" class="site-logo">
-        <img src="images/logo.jpg" alt="株式会社中源商店">
+        <img src="images/logo.jpg" alt="株式会社中源商店" width="1460" height="424">
       </a>
-      <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="メニュー">
         <ul>
           <li><a href="index.html">ホーム</a></li>
           <li><a href="business.html">事業案内</a></li>
@@ -34,38 +27,88 @@
           <li><a href="contact.html">お問合せ</a></li>
         </ul>
       </nav>
+      <a href="tel:0762424945" class="header-tel">
+        <span class="header-tel-number">076-242-4945</span>
+        <span class="header-tel-hours">営業時間 9:00〜18:00（日曜・祝日休み）</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-text">メニュー</span>
+      </button>
     </div>
   </header>
 
   <main>
     <section class="page-header">
       <div class="container">
+        <nav class="breadcrumb" aria-label="現在地"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>もしもの時</span></nav>
         <h1 class="page-title">もしもの時</h1>
-        <p class="page-subtitle">Emergency</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <h2 class="section-title">ガスのお困りごと</h2>
-        <p>地震や長時間の使用などをきっかけに、マイコンメーターの安全装置が作動してガスが止まることがあります。下記の手順書に沿って操作いただくと、多くの場合ご自身で復旧していただけます。</p>
+        <h2 class="section-title">ガスが止まったとき（マイコンメーターの復帰）</h2>
+        <p class="section-lead">地震や長時間の使用などをきっかけに、マイコンメーターの安全装置が作動してガスが止まることがあります。メーターの表示部に「ガス止」と出ているときは、次の手順で復帰できます。ガス漏れなどの異常がなければ、ガスが使えるようになります。</p>
 
-        <a href="documents/meter-reset.pdf" class="document-link" target="_blank" rel="noopener">
-          マイコンメーター復帰の方法<span class="document-link-type">PDF</span>
-        </a>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-head"><span class="step-num">1</span><h3 class="step-title">ガス栓をすべて閉める</h3></div>
+            <div class="step-body"><p>ガス機器の器具栓と、使っていないガス栓をすべて閉めてください。</p></div>
+          </li>
+          <li class="step">
+            <div class="step-head"><span class="step-num">2</span><h3 class="step-title">復帰ボタンを押す</h3></div>
+            <div class="step-body"><p>メーターの左側にある復帰ボタンを押します。「ガス止」の文字が消えます。</p></div>
+          </li>
+          <li class="step">
+            <div class="step-head"><span class="step-num">3</span><h3 class="step-title">1分間待つ</h3></div>
+            <div class="step-body"><p>液晶の文字とランプが点滅します。そのまま<strong>1分間</strong>お待ちください。</p><p class="note">※ランプが復帰ボタンの部分にあるメーターもあります。</p></div>
+          </li>
+          <li class="step">
+            <div class="step-head"><span class="step-num">4</span><h3 class="step-title">復帰完了</h3></div>
+            <div class="step-body"><p>液晶の文字とランプが消えたら復帰完了です。ガスが使えます。</p></div>
+          </li>
+        </ol>
 
-        <p>復帰しない場合は、繰り返し操作せず、当店までご連絡ください。点検にお伺いいたします。</p>
+        <div class="callout callout--caution">
+          <p class="callout-title">復帰しない場合は</p>
+          <p>復帰の操作を繰り返さず、当店までご連絡ください。点検にお伺いいたします。</p>
+        </div>
+
+        <div class="doc-grid">
+          <a class="doc-card" href="documents/meter-reset.pdf" target="_blank" rel="noopener">
+            <img src="images/docs/meter-reset.jpg" alt="マイコンメーターの復帰の手順（手順書）" loading="lazy" width="880" height="1245">
+            <span class="doc-card-caption"><span class="doc-type doc-type--pdf">PDF</span><span class="doc-card-title">マイコンメーター復帰の手順</span><span class="doc-card-action">PDFを開く ›</span></span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <h2 class="section-title">冬のガス給湯器の凍結対策</h2>
-        <p>氷点下が予想される夜は、給湯器の凍結による故障・破損を防ぐため、事前の対策をお願いします。下記のチラシをご確認ください。</p>
-        <p class="campaign-period">画像をクリックすると拡大してご覧いただけます。</p>
-        <div class="flyer-single">
-          <a href="images/freeze-warning.png" class="campaign-item" target="_blank" rel="noopener">
-            <img src="images/freeze-warning.png" alt="ガス給湯器 凍結注意のお知らせ" loading="lazy" width="779" height="1110">
+        <p class="section-lead">氷点下が予想される夜は、給湯器の凍結による故障・破損を防ぐため、事前の対策をお願いします。</p>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-head"><span class="step-num">1</span><h3 class="step-title">給湯器の運転スイッチを「切」にする</h3></div>
+            <div class="step-body"><p>リモコンの運転スイッチを「切」にしてください。</p><p class="note">※給湯器本体の電源プラグは抜かないでください。</p></div>
+          </li>
+          <li class="step">
+            <div class="step-head"><span class="step-num">2</span><h3 class="step-title">お風呂の蛇口から水を流す</h3></div>
+            <div class="step-body"><p>水を細い線状（太さ約4mm）にして、流し続けてください。</p></div>
+          </li>
+        </ol>
+
+        <div class="callout callout--caution">
+          <p class="callout-title">凍結してしまったら</p>
+          <p>自然に溶けるのを待ってください。<strong>熱湯はかけないでください。</strong>配管が破損するおそれがあります。急ぐときは、配管にタオルを巻いて、ぬるま湯をかけてください。</p>
+        </div>
+
+        <div class="doc-grid">
+          <a class="doc-card" href="images/freeze-warning.png" target="_blank" rel="noopener">
+            <img src="images/freeze-warning.png" alt="ガス給湯器 凍結注意のお知らせ（チラシ）" loading="lazy" width="779" height="1110">
+            <span class="doc-card-caption"><span class="doc-type">画像</span><span class="doc-card-title">ガス給湯器 凍結注意のチラシ</span><span class="doc-card-action">拡大して見る ›</span></span>
           </a>
         </div>
       </div>
@@ -82,22 +125,36 @@
   </section>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-company">株式会社中源商店</div>
-      <div class="footer-info">
-        <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
-        <p>電話 076-242-4945</p>
-        <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <div class="footer-company">株式会社中源商店</div>
+        <div class="footer-info">
+          <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
+          <p>電話 076-242-4945</p>
+          <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+        </div>
       </div>
+      <nav class="footer-nav" aria-label="サイト内のページ">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="business.html">事業案内</a></li>
+          <li><a href="gas-equipment.html">ガス機器</a></li>
+          <li><a href="moving.html">ガスのお申込み</a></li>
+          <li><a href="emergency.html">もしもの時</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="contact.html">お問合せ</a></li>
+        </ul>
+      </nav>
       <div class="footer-copyright">&copy; 株式会社中源商店</div>
     </div>
   </footer>
 
-  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ">
-    <span class="sticky-phone-label">お電話で</span>
+  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ 076-242-4945">
+    <span class="sticky-phone-label">お電話はこちら</span>
     <span class="sticky-phone-number">076-242-4945</span>
   </a>
 
-  <script src="js/main.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>

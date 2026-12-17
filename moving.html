@@ -11,41 +11,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=16">
-  <style>
-    .apply-box {
-      background-color: var(--color-bg-soft);
-      border: 1px solid var(--color-border);
-      border-radius: 6px;
-      padding: 1.5rem 1.75rem;
-      margin: 1.5rem 0;
-    }
-    .apply-box--note { background-color: #fdf6f1; border-color: #ecd6c6; }
-    .apply-box-title { font-weight: 700; color: var(--color-primary); margin-bottom: 0.6rem; }
-    .apply-box p { line-height: 1.9; }
-    .apply-list { list-style: none; padding: 0; margin: 0.6rem 0 0.2rem; }
-    .apply-list li { position: relative; padding: 0.25rem 0 0.25rem 1.4rem; line-height: 1.7; }
-    .apply-list li::before {
-      content: ""; position: absolute; left: 0.2rem; top: 0.7em;
-      width: 7px; height: 7px; background-color: var(--color-accent); border-radius: 50%;
-    }
-    .apply-note-line { color: var(--color-text-light); margin-top: 0.75rem; }
-    .apply-closing { margin-top: 1.5rem; font-weight: 500; color: var(--color-primary); }
-    @media (max-width: 640px) {
-      .apply-box { padding: 1.25rem 1.25rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
   <header class="site-header">
-    <div class="container">
+    <div class="container header-inner">
       <a href="index.html" class="site-logo">
-        <img src="images/logo.jpg" alt="株式会社中源商店">
+        <img src="images/logo.jpg" alt="株式会社中源商店" width="1460" height="424">
       </a>
-      <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <nav class="site-nav" id="site-nav">
+      <nav class="site-nav" id="site-nav" aria-label="メニュー">
         <ul>
           <li><a href="index.html">ホーム</a></li>
           <li><a href="business.html">事業案内</a></li>
@@ -53,86 +27,126 @@
           <li><a href="contact.html">お問合せ</a></li>
         </ul>
       </nav>
+      <a href="tel:0762424945" class="header-tel">
+        <span class="header-tel-number">076-242-4945</span>
+        <span class="header-tel-hours">営業時間 9:00〜18:00（日曜・祝日休み）</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-text">メニュー</span>
+      </button>
     </div>
   </header>
 
   <main>
     <section class="page-header">
       <div class="container">
+        <nav class="breadcrumb" aria-label="現在地"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>ガスのお申込み</span></nav>
         <h1 class="page-title">ガスのお申込み</h1>
-        <p class="page-subtitle">Gas Application</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <p class="section-lead">お引っ越しに伴うガスの開栓（新居）・閉栓（現在のお住まい）のお手続きについてご案内します。</p>
+        <p class="section-lead">お引っ越しに伴うガスの開栓（新しいお住まい）・閉栓（現在のお住まい）のお手続きをご案内します。お手続きはお電話で承っております。</p>
 
-        <h2 class="section-title">ガス開栓（新居）について</h2>
-        <p>新居でガスをご利用いただくためには、ガスの使用開始（開栓）手続きが必要です。下記をご確認のうえ、お電話にてお申し込みください。</p>
+        <div class="choice-grid">
+          <a class="choice-card" href="#open">
+            <span><span class="choice-label">新しいお住まいで</span><span class="choice-title">ガスを使い始める（開栓）</span></span>
+          </a>
+          <a class="choice-card" href="#close">
+            <span><span class="choice-label">今のお住まいで</span><span class="choice-title">ガスを止める（閉栓）</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-        <div class="apply-box">
-          <p class="apply-box-title">お手続きに必要な情報</p>
-          <p>以下の情報をご準備のうえ、お申し込みください。</p>
-          <ul class="apply-list">
-            <li>ご契約者名</li>
-            <li>新住所（アパートなどは部屋番号まで）</li>
-            <li>使用開始希望日</li>
-            <li>ご連絡先電話番号</li>
-          </ul>
-          <p class="apply-note-line">あわせて、開栓作業の日時をご予約ください。（対応可能時間 AM10:00 〜 PM5:00）</p>
-          <ul class="apply-list">
-            <li>お客様または代理人の立ち会いが必要です</li>
-            <li>ガス機器（コンロ・給湯器等）の点検を実施します</li>
-            <li>作業完了までガスはご使用いただけません</li>
-          </ul>
+    <section class="section" id="open">
+      <div class="container">
+        <h2 class="section-title">ガス開栓（新しいお住まい）</h2>
+        <p class="section-lead">新居でガスをお使いいただくには、使用開始（開栓）のお手続きが必要です。</p>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-head"><span class="step-num">1</span><h3 class="step-title">お電話でお申し込み</h3></div>
+            <div class="step-body">
+              <p>ご希望日の<strong>1週間前まで</strong>に、お電話でお申し込みください。次の内容をお伺いします。</p>
+              <ul class="check-list">
+                <li>ご契約者名</li>
+                <li>新住所（アパートなどは部屋番号まで）</li>
+                <li>使用開始希望日</li>
+                <li>ご連絡先電話番号</li>
+              </ul>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-head"><span class="step-num">2</span><h3 class="step-title">開栓作業の日時をご予約</h3></div>
+            <div class="step-body">
+              <p>お申し込みの際に、開栓作業の日時をご予約ください。作業の対応時間は<strong>10:00〜17:00</strong>です。</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-head"><span class="step-num">3</span><h3 class="step-title">開栓作業（立ち会いが必要です）</h3></div>
+            <div class="step-body">
+              <ul class="bullet-list">
+                <li>お客様または代理人の立ち会いが必要です</li>
+                <li>ガス機器（コンロ・給湯器など）の点検を行います</li>
+                <li>作業が終わるまで、ガスはお使いいただけません</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout callout--caution">
+          <p class="callout-title">ご注意ください</p>
+          <p>予約状況により、ご希望の日時に沿えない場合があります。</p>
         </div>
 
-        <div class="apply-box apply-box--note">
-          <p class="apply-box-title">ご注意ください</p>
-          <ul class="apply-list">
-            <li>予約状況により、ご希望の日時に添えない場合があります</li>
-            <li>お申し込みは、ご希望日の1週間前までにお願いいたします</li>
-          </ul>
-        </div>
-
-        <div class="apply-box">
-          <p class="apply-box-title">お支払い方法</p>
-          <ul class="apply-list">
-            <li>自動振替（※一部金融機関は対応不可の場合があります）</li>
+        <div class="callout callout--info">
+          <p class="callout-title">お支払い方法</p>
+          <ul class="bullet-list">
+            <li>自動振替（一部の金融機関はご利用いただけない場合があります）</li>
             <li>お振込み</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="close">
       <div class="container">
-        <h2 class="section-title">ガス閉栓（現在のお住まい）について</h2>
-        <p>お引っ越しに伴い、現在ご利用中のガスの使用停止（閉栓）手続きが必要です。下記をご確認のうえ、お電話にてお申し込みください。</p>
+        <h2 class="section-title">ガス閉栓（現在のお住まい）</h2>
+        <p class="section-lead">お引っ越しの際は、現在お使いのガスの使用停止（閉栓）のお手続きが必要です。</p>
 
-        <div class="apply-box">
-          <p class="apply-box-title">お手続きに必要な情報</p>
-          <p>以下の情報をご準備のうえ、お申し込みください。</p>
-          <ul class="apply-list">
-            <li>ご契約者名</li>
-            <li>現住所（アパートなどは部屋番号まで）</li>
-            <li>退去日</li>
-            <li>ご連絡先電話番号</li>
-          </ul>
-          <p class="apply-note-line">あわせて、閉栓作業の日時をご予約ください。<strong>立ち合いは不要です。</strong></p>
-        </div>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-head"><span class="step-num">1</span><h3 class="step-title">お電話でお申し込み</h3></div>
+            <div class="step-body">
+              <p>お引っ越しの<strong>1〜2週間前まで</strong>に、お電話でお申し込みください。次の内容をお伺いします。</p>
+              <ul class="check-list">
+                <li>ご契約者名</li>
+                <li>現住所（アパートなどは部屋番号まで）</li>
+                <li>退去日</li>
+                <li>ご連絡先電話番号</li>
+              </ul>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-head"><span class="step-num">2</span><h3 class="step-title">閉栓作業の日時をご予約</h3></div>
+            <div class="step-body">
+              <p>お申し込みの際に、閉栓作業の日時をご予約ください。<strong>立ち会いは不要です。</strong></p>
+            </div>
+          </li>
+        </ol>
 
-        <div class="apply-box apply-box--note">
-          <p class="apply-box-title">ご注意ください</p>
-          <ul class="apply-list">
+        <div class="callout callout--caution">
+          <p class="callout-title">ご注意ください</p>
+          <ul class="bullet-list">
             <li>ガス料金の精算方法をご確認ください</li>
             <li>引っ越しシーズンは混み合いますので、お早めにお申し込みください</li>
-            <li>閉栓のご予約は、お引っ越しの1〜2週間前までにお願いします</li>
           </ul>
         </div>
 
-        <p class="apply-closing">お引っ越し日が決まりましたら、お早めにお手続きをお願いいたします。</p>
+        <p class="closing-note">お引っ越し日が決まりましたら、お早めにお手続きをお願いいたします。</p>
       </div>
     </section>
   </main>
@@ -147,22 +161,36 @@
   </section>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-company">株式会社中源商店</div>
-      <div class="footer-info">
-        <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
-        <p>電話 076-242-4945</p>
-        <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <div class="footer-company">株式会社中源商店</div>
+        <div class="footer-info">
+          <p>〒921-8162 石川県金沢市三馬1丁目406番地</p>
+          <p>電話 076-242-4945</p>
+          <p>営業時間 9:00 - 18:00 / 定休日 日曜・祝日</p>
+        </div>
       </div>
+      <nav class="footer-nav" aria-label="サイト内のページ">
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="news.html">お知らせ</a></li>
+          <li><a href="business.html">事業案内</a></li>
+          <li><a href="gas-equipment.html">ガス機器</a></li>
+          <li><a href="moving.html">ガスのお申込み</a></li>
+          <li><a href="emergency.html">もしもの時</a></li>
+          <li><a href="company.html">会社概要</a></li>
+          <li><a href="contact.html">お問合せ</a></li>
+        </ul>
+      </nav>
       <div class="footer-copyright">&copy; 株式会社中源商店</div>
     </div>
   </footer>
 
-  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ">
-    <span class="sticky-phone-label">お電話で</span>
+  <a href="tel:0762424945" class="sticky-phone" aria-label="お電話でのお問い合わせ 076-242-4945">
+    <span class="sticky-phone-label">お電話はこちら</span>
     <span class="sticky-phone-number">076-242-4945</span>
   </a>
 
-  <script src="js/main.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>
