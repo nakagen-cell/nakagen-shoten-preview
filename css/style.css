@@ -10,8 +10,9 @@
   --brand-tint: #eef1fc;     /* うすい青（表の見出し・案内枠） */
   --ink: #1f2330;            /* 本文の文字 */
   --ink-sub: #4b5160;        /* 補足の文字（グレーでも読める濃さ） */
-  --line: #d8dce6;           /* 罫線 */
-  --bg-alt: #f4f5f8;         /* 交互の帯の背景 */
+  --bg: #fefcf2;             /* 地の背景（町のお店らしい暖かい黄色。従来と同じ色） */
+  --bg-alt: #f8f2de;         /* 交互の帯の背景（地より少し濃い黄色） */
+  --line: #e8dec5;           /* 罫線（背景になじむ暖色） */
   --red: #d32f2f;            /* 重要・緊急 */
   --red-tint: #fdeeee;
   --footer-bg: #1b2030;
@@ -47,7 +48,7 @@ body {
   line-height: 1.85;
   letter-spacing: 0.03em;
   color: var(--ink);
-  background-color: #ffffff;
+  background-color: var(--bg);
   line-break: strict;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
@@ -116,7 +117,7 @@ h1, h2, h3,
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: #ffffff;
+  background-color: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -136,6 +137,8 @@ h1, h2, h3,
 .site-logo img {
   height: 36px;
   width: auto;
+  /* ロゴ画像の白地を背景の黄色になじませる */
+  mix-blend-mode: multiply;
 }
 
 .site-logo:hover {
@@ -211,7 +214,7 @@ h1, h2, h3,
   top: 100%;
   left: 0;
   right: 0;
-  background-color: #ffffff;
+  background-color: var(--bg);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 10px 20px rgba(15, 20, 40, 0.1);
