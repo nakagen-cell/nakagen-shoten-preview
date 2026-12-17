@@ -941,13 +941,21 @@ main > section.section + section.section {
 }
 
 /* ===== 事業案内 ===== */
-.approach-item {
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--line);
+/* 取り組みは1つずつカードに分ける */
+.approach-list {
+  display: grid;
+  gap: 0.9rem;
 }
 
-.approach-item:last-child {
-  border-bottom: 1px solid var(--line);
+.approach-item {
+  padding: 1.1rem 1.1rem 1.2rem;
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.approach-item-desc strong {
+  color: var(--brand-dark);
 }
 
 .approach-item-title {
@@ -974,15 +982,13 @@ main > section.section + section.section {
   font-weight: 700;
 }
 
-@media (min-width: 641px) {
-  .approach-item-desc {
-    padding-left: 2.65rem;
-  }
-}
-
-/* 営業品目・許認可のリスト */
+/* 営業品目・許認可のリスト（まとまりごとにカードにする） */
 .cert-group {
-  margin-bottom: 1.75rem;
+  margin-bottom: 0.9rem;
+  padding: 1rem 1.1rem 0.4rem;
+  background-color: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .cert-group:last-child {
@@ -997,7 +1003,7 @@ main > section.section + section.section {
   font-weight: 700;
   line-height: 1.5;
   color: var(--brand-dark);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
 .cert-group-title::before {
@@ -1010,13 +1016,35 @@ main > section.section + section.section {
 
 .cert-list {
   list-style: none;
-  border-top: 1px solid var(--line);
 }
 
 .cert-list li {
-  padding: 0.7rem 0.25rem;
+  padding: 0.7rem 0.1rem;
   border-bottom: 1px solid var(--line);
   line-height: 1.7;
+}
+
+.cert-list li:last-child {
+  border-bottom: 0;
+}
+
+/* 営業品目：品目名と内容を2段（PCは横並び）に */
+.item-name {
+  display: block;
+  font-weight: 700;
+}
+
+.item-detail {
+  display: block;
+  color: var(--ink-sub);
+}
+
+@media (min-width: 641px) {
+  .cert-list li:has(.item-name) {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: 1rem;
+  }
 }
 
 .cert-number {
@@ -1027,7 +1055,7 @@ main > section.section + section.section {
 }
 
 .area-note {
-  margin-top: 0.6rem;
+  margin: 0.1rem 0 0.7rem;
   padding: 0.7rem 0.9rem;
   background-color: var(--tint);
   border-radius: 4px;
@@ -1107,15 +1135,25 @@ main > section.section + section.section {
   list-style: none;
 }
 
+.qualification-table li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 30rem;
+  padding: 0.3rem 0;
+}
+
 .qualification-table li + li {
-  margin-top: 0.25rem;
+  border-top: 1px dotted var(--line);
 }
 
 .qualification-table .count {
-  display: inline-block;
-  margin-left: 0.5rem;
+  flex-shrink: 0;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--brand);
+  white-space: nowrap;
 }
 
 @media (min-width: 641px) {
@@ -1142,6 +1180,27 @@ main > section.section + section.section {
   .info-table td,
   .qualification-table td {
     padding: 0.75rem 1rem;
+  }
+
+  /* 会社の基本情報はスマホでも項目名と内容を左右に並べる（日程表は縦のまま） */
+  .info-table:not(.info-table--schedule) th,
+  .info-table:not(.info-table--schedule) td {
+    display: table-cell;
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .info-table:not(.info-table--schedule) th {
+    width: 6.5rem;
+    white-space: nowrap;
+  }
+
+  .info-table:not(.info-table--schedule) td {
+    width: auto;
+  }
+
+  .qualification-table td {
+    padding: 0.4rem 1rem;
   }
 }
 
@@ -1380,6 +1439,25 @@ main > section.section + section.section {
   color: var(--red);
 }
 
+.notice-box p {
+  margin-bottom: 1.25em;
+}
+
+.notice-box p:last-child {
+  margin-bottom: 0;
+}
+
+.notice-greeting {
+  font-size: 0.9375rem;
+  color: var(--ink-sub);
+}
+
+.notice-key {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
 .notice-supplement {
   padding: 1rem;
   background-color: var(--tint);
@@ -1529,6 +1607,68 @@ main > section.section + section.section {
   .step-body {
     padding-left: 3.55rem;
   }
+}
+
+/* 手順の中の大事な条件（期限・対応時間・立ち会い）をラベル付きで目立たせる */
+.step-facts {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.15rem 0 0.8rem;
+}
+
+.step-fact {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.7rem;
+}
+
+.step-fact dt {
+  flex-shrink: 0;
+  padding: 0 0.55rem;
+  border-radius: 3px;
+  background-color: var(--brand);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.step-fact dd {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--brand-dark);
+}
+
+.step-fact-note {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* お電話でお伺いする内容 */
+.ask-box {
+  padding: 0.8rem 1rem 0.85rem;
+  background-color: var(--tint);
+  border-radius: 4px;
+}
+
+.ask-box-title {
+  margin-bottom: 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+}
+
+.ask-box .check-list {
+  margin: 0;
+}
+
+.check-note {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ink-sub);
 }
 
 /* チェックリスト（準備するもの） */
