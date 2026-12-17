@@ -407,6 +407,11 @@ h1, h2, h3,
     padding: 1.6rem 0 2.2rem;
   }
 
+  /* 見出しの文字を本文（幅880px）の左端にそろえる */
+  .page-header > .container {
+    max-width: 880px;
+  }
+
   .page-title {
     font-size: 2rem;
   }
