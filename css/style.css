@@ -4,6 +4,8 @@
    本文の背景はクリーム色で統一し、ページ見出しとお問い合わせの帯だけ白。
    差し色は藍色（店の暖簾の色）。
    黄色系は地の色だけに使い、帯や表の見出しには使いません。
+   色数を増やさない：藍色は2色（--brand / --brand-dark）、強調は
+   柿色（トップの「もしもの時」だけ）と赤（「重要」「ご注意ください」だけ）。
    ============================================ */
 
 :root {
@@ -19,7 +21,7 @@
   --red-tint: #fdeeee;
   --kaki: #b9532a;           /* 柿色（トップの「もしもの時」のマス。依頼書の見本のオレンジに近く、赤より怖くない） */
   --kaki-dark: #9e4522;      /* 濃い柿色（ホバー） */
-  --footer-bg: #24395a;      /* フッターの藍色 */
+  --footer-bg: #1f3352;      /* フッターの藍色（濃い藍色と同じ色。藍色は2色だけにする） */
 
   --font-base: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
   --max-width: 1100px;
@@ -605,7 +607,7 @@ main > section.section + section.section {
 .footer-nav a::before {
   content: "›";
   margin-right: 0.45rem;
-  color: #a9bbd6;
+  color: #c3c9d6;
 }
 
 .footer-nav a:hover {
@@ -1530,9 +1532,6 @@ main > section.section + section.section {
   letter-spacing: 0.06em;
 }
 
-.doc-type--pdf {
-  background-color: var(--red);
-}
 
 .doc-card-title {
   flex: 1;
