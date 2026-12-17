@@ -17,6 +17,8 @@
   --line: #ddd4bc;           /* 罫線（カードや表の区切りが見える濃さの暖色） */
   --red: #b71c1c;            /* 重要・緊急（薄い赤地の上でも読める濃さ） */
   --red-tint: #fdeeee;
+  --kaki: #b9532a;           /* 柿色（トップの「もしもの時」のマス。依頼書の見本のオレンジに近く、赤より怖くない） */
+  --kaki-dark: #9e4522;      /* 濃い柿色（ホバー） */
   --footer-bg: #24395a;      /* フッターの藍色 */
 
   --font-base: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
@@ -806,7 +808,7 @@ main > section.section + section.section {
   }
 }
 
-/* トップのメニュー（依頼書どおり 2×2 のマス目。「もしもの時」は塗りつぶしで目立たせる） */
+/* トップのメニュー（依頼書どおり 2×2 のマス目。「もしもの時」は柿色の塗りつぶしで目立たせる） */
 .quick-tiles-section {
   padding: 1.75rem 0 2.75rem;
 }
@@ -887,8 +889,8 @@ main > section.section + section.section {
 }
 
 .quick-tile--alert {
-  background-color: var(--red);
-  border-color: var(--red);
+  background-color: var(--kaki);
+  border-color: var(--kaki);
   color: #ffffff;
 }
 
@@ -902,9 +904,9 @@ main > section.section + section.section {
 }
 
 .quick-tile--alert:hover {
-  background-color: #9a1717;
-  border-color: #9a1717;
-  box-shadow: 0 4px 14px rgba(183, 28, 28, 0.2);
+  background-color: var(--kaki-dark);
+  border-color: var(--kaki-dark);
+  box-shadow: 0 4px 14px rgba(185, 83, 42, 0.22);
   color: #ffffff;
 }
 
