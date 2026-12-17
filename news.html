@@ -27,7 +27,13 @@
       .year-end-table th { width: 34%; }
     }
     .year-end-note { max-width: 700px; margin: 0.9rem auto 0; color: var(--color-text-light); font-size: 0.92rem; }
-    .year-end-flyer { max-width: 440px; margin: 2rem auto 0; }
+    .year-end-hint { max-width: 700px; margin: 2rem auto 1.5rem; }
+    .year-end-flyer { max-width: 440px; margin: 0 auto; }
+    /* ページ内リンク（#year-end / #campaign）で移動したとき、固定ヘッダーの下に見出しが隠れないようにする */
+    html { scroll-padding-top: 84px; }
+    @media (max-width: 768px) {
+      html { scroll-padding-top: 72px; }
+    }
   </style>
 </head>
 <body>
@@ -114,6 +120,7 @@
         </table>
         <p class="year-end-note">※日曜日・祝日は定休日です（1月10日(日)・11日(月・祝)もお休みです）。</p>
 
+        <p class="campaign-period year-end-hint">画像をクリックすると拡大してご覧いただけます。</p>
         <div class="year-end-flyer">
           <a href="images/news/year-end-2026.jpg" class="campaign-item" target="_blank" rel="noopener">
             <img src="images/news/year-end-2026.jpg" alt="年末年始のご案内（灯油・お米のご注文はお早めに）。年内ご注文受付は12月26日(土)まで、年内最終配達は12月28日(月)まで、新年営業開始は1月5日(火)より。日曜日・祝日定休日。" loading="lazy" width="1240" height="1753">
