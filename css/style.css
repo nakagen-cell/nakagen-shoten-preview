@@ -90,6 +90,7 @@ h1, h2, h3,
 .section-lead,
 .home-hero-catch {
   word-break: auto-phrase;
+  overflow-wrap: anywhere; /* 語句が1行に収まらない狭い画面では途中で改行する */
 }
 
 .container {
@@ -666,6 +667,7 @@ main > section.section:nth-of-type(odd),
   font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.5;
+  white-space: nowrap;
   padding: 0.05rem 0.5rem;
   border-radius: 3px;
   background-color: #ffffff;
@@ -675,11 +677,19 @@ main > section.section:nth-of-type(odd),
 .sticky-phone-number {
   display: flex;
   align-items: center;
+  white-space: nowrap;
   gap: 0.4rem;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.4;
+}
+
+/* 幅の狭いスマホ（360px未満）では、番号が1行に収まるようラベルを省く */
+@media (max-width: 359px) {
+  .sticky-phone-label {
+    display: none;
+  }
 }
 
 @media (min-width: 960px) {
@@ -797,36 +807,35 @@ main > section.section:nth-of-type(odd),
   }
 }
 
-/* トップのメニュー（スマホは1列のリスト、PCは4列のカード） */
+/* トップのメニュー（依頼書どおり 2×2 のマス目。「もしもの時」は塗りつぶしで目立たせる） */
 .quick-tiles-section {
   background-color: var(--bg-alt);
-  padding: 2rem 0 3rem;
+  padding: 1.75rem 0 2.75rem;
 }
 
 .quick-tiles {
   display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.75rem;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .quick-tile {
-  display: grid;
-  grid-template-columns: 52px 1fr auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.95rem 1rem;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 150px;
+  padding: 1.1rem 0.5rem 1rem;
   background-color: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--ink);
+  text-align: center;
   text-decoration: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.quick-tile::after {
-  content: "›";
-  color: var(--brand);
-  font-size: 1.6rem;
-  line-height: 1;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .quick-tile:hover {
@@ -859,6 +868,7 @@ main > section.section:nth-of-type(odd),
 .quick-tile-text {
   display: flex;
   flex-direction: column;
+  align-items: center;
   line-height: 1.45;
 }
 
@@ -868,28 +878,36 @@ main > section.section:nth-of-type(odd),
 }
 
 .quick-tile-sub {
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
   font-size: 0.875rem;
   color: var(--ink-sub);
 }
 
-.quick-tile--alert {
-  border-color: var(--red);
+/* 区切りのよい所でだけ改行する */
+.quick-tile-sub > span {
+  display: inline-block;
 }
 
-.quick-tile--alert .quick-tile-icon {
+.quick-tile--alert {
   background-color: var(--red);
+  border-color: var(--red);
   color: #ffffff;
 }
 
-.quick-tile--alert .quick-tile-label,
-.quick-tile--alert::after {
-  color: var(--red);
+.quick-tile--alert .quick-tile-icon {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.quick-tile--alert .quick-tile-sub {
+  color: #ffffff;
 }
 
 .quick-tile--alert:hover {
-  border-color: var(--red);
-  box-shadow: 0 4px 14px rgba(183, 28, 28, 0.14);
+  background-color: #9a1717;
+  border-color: #9a1717;
+  box-shadow: 0 4px 14px rgba(183, 28, 28, 0.2);
+  color: #ffffff;
 }
 
 @media (min-width: 768px) {
@@ -898,20 +916,13 @@ main > section.section:nth-of-type(odd),
   }
 
   .quick-tiles {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
   .quick-tile {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-    gap: 0.9rem;
-    padding: 1.75rem 0.75rem 1.6rem;
-  }
-
-  .quick-tile::after {
-    display: none;
+    min-height: 190px;
+    gap: 0.8rem;
+    padding: 1.75rem 1rem 1.5rem;
   }
 
   .quick-tile-icon {
@@ -924,8 +935,8 @@ main > section.section:nth-of-type(odd),
     height: 32px;
   }
 
-  .quick-tile-text {
-    align-items: center;
+  .quick-tile-label {
+    font-size: 1.25rem;
   }
 }
 
